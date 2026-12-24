@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nawasena University</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --dark: #263b3b;
+    --green: #55746b;
+    --cream: #f7f5ef;
+    --soft: #e8eee9;
+    --text: #354542;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: #fff;
+}
+
+.navbar {
+    background: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,.05);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--dark);
+    font-size: 21px;
+}
+
+.nav-link {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    margin-left: 12px;
+}
+
+.nav-link:hover {
+    color: var(--green);
+}
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(22,43,40,.88), rgba(22,43,40,.35)),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 90px 0;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hero p {
+    line-height: 1.9;
+    margin: 22px 0;
+    color: #eee;
+}
+
+.btn-main {
+    background: #dce8df;
+    color: var(--dark);
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-main:hover {
+    background: white;
+    color: var(--dark);
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-top: 10px;
+}
+
+.about-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.about-text h2 {
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    font-size: 14px;
+    color: #687773;
+}
+
+.stats {
+    background: var(--dark);
+    color: white;
+    padding: 45px 0;
+}
+
+.stat-item h2 {
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.stat-item p {
+    font-size: 13px;
+    color: #d3dfd9;
+}
+
+.program-card {
+    padding: 27px 22px;
+    height: 100%;
+    background: white;
+    border: 1px solid #edf0ed;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.program-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+
+.program-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: var(--soft);
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.program-card h5 {
+    color: var(--dark);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.program-card p {
+    color: #7a8983;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.facility-section {
+    background: var(--cream);
+}
+
+.facility-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 100%;
+    transition: .3s;
+}
+
+.facility-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.08);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.facility-info {
+    padding: 20px;
+}
+
+.facility-info h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.facility-info p {
+    font-size: 12px;
+    color: #78847f;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.advantages {
+    background: white;
+}
+
+.advantage-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.advantage-icon {
+    background: var(--soft);
+    color: var(--green);
+    min-width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.advantage-item h6 {
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.advantage-item p {
+    font-size: 12px;
+    color: #78847f;
+    line-height: 1.7;
+}
+
+.news-section {
+    background: var(--cream);
+}
+
+.news-wrapper {
+    position: relative;
+}
+
+.news-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    cursor: grab;
+    padding: 5px 2px 20px;
+}
+
+.news-track::-webkit-scrollbar {
+    display: none;
+}
+
+.news-card {
+    min-width: 290px;
+    max-width: 290px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.news-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+}
+
+.news-info {
+    padding: 18px;
+}
+
+.news-info small {
+    color: var(--green);
+    font-size: 11px;
+}
+
+.news-info h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 10px 0;
+}
+
+.news-info p {
+    font-size: 12px;
+    color: #78847f;
+    line-height: 1.7;
+}
+
+.news-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.news-controls button {
+    border: 0;
+    background: var(--dark);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.register {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.register h2 {
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.register p {
+    color: #d5e0da;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+footer {
+    background: #192c2a;
+    color: white;
+    padding: 35px 0;
+}
+
+footer p {
+    color: #c1cec8;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:768px) {
+    .hero {
+        min-height: 500px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .about-img {
+        height: 280px;
+        margin-bottom: 25px;
+    }
+
+    .stat-item {
+        margin: 15px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container">
+<a class="navbar-brand" href="#beranda">NAWASENA.</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+<li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+<li class="nav-item"><a class="nav-link" href="#prodi">Program Studi</a></li>
+<li class="nav-item"><a class="nav-link" href="#fasilitas">Fasilitas</a></li>
+<li class="nav-item"><a class="nav-link" href="#berita">Berita</a></li>
+<li class="nav-item"><a class="nav-link" href="#pendaftaran">Pendaftaran</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="beranda">
+<div class="container">
+<div class="hero-content">
+<p>SELAMAT DATANG DI NAWASENA UNIVERSITY</p>
+<h1>Membangun Masa Depan Melalui Pendidikan</h1>
+<p>Menjadi bagian dari lingkungan pendidikan yang inspiratif, inovatif, dan siap menghadapi perkembangan zaman.</p>
+<a href="#tentang" class="btn-main">Jelajahi Kampus</a>
+</div>
+</div>
+</header>
+
+<!-- TENTANG -->
+<section id="tentang">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-6 reveal">
+<img class="about-img" src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1000&q=85" alt="Gedung dan lingkungan kampus">
+</div>
+<div class="col-lg-6 about-text reveal">
+<span>TENTANG KAMI</span>
+<h2>Pendidikan Berkualitas untuk Generasi Masa Depan</h2>
+<p>Nawasena University merupakan institusi pendidikan tinggi yang berkomitmen menciptakan lingkungan belajar yang nyaman, kreatif, dan mendukung perkembangan ilmu pengetahuan.</p>
+<p>Kami percaya bahwa pendidikan merupakan langkah penting untuk membentuk generasi yang memiliki wawasan luas serta mampu memberikan kontribusi positif bagi masyarakat.</p>
+<a href="#prodi" class="btn-main">Kenali Program Kami</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATISTIK -->
+<div class="stats">
+<div class="container">
+<div class="row text-center">
+<div class="col-6 col-lg-3 stat-item">
+<h2><span class="counter" data-target="25">0</span></h2>
+<p>Program Studi</p>
+</div>
+<div class="col-6 col-lg-3 stat-item">
+<h2><span class="counter" data-target="120">0</span></h2>
+<p>Tenaga Pengajar</p>
+</div>
+<div class="col-6 col-lg-3 stat-item">
+<h2><span class="counter" data-target="3500">0</span>+</h2>
+<p>Mahasiswa</p>
+</div>
+<div class="col-6 col-lg-3 stat-item">
+<h2><span class="counter" data-target="15">0</span></h2>
+<p>Tahun Pengalaman</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PROGRAM STUDI -->
+<section id="prodi">
+<div class="container">
+<div class="section-title reveal">
+<span>AKADEMIK</span>
+<h2>Program Studi</h2>
+<p class="text-secondary small">Pilihan bidang pendidikan untuk mengembangkan potensi dan kemampuan.</p>
+</div>
+
+<div class="row g-4">
+<div class="col-md-6 col-lg-4 reveal">
+<div class="program-card">
+<div class="program-icon">💻</div>
+<h5>Sistem Informasi</h5>
+<p>Mempelajari teknologi informasi dan pengelolaan sistem untuk mendukung kebutuhan organisasi.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="program-card">
+<div class="program-icon">🖥️</div>
+<h5>Teknik Informatika</h5>
+<p>Mengembangkan kemampuan dalam pemrograman, komputasi, dan teknologi digital.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="program-card">
+<div class="program-icon">📊</div>
+<h5>Manajemen</h5>
+<p>Mempelajari pengelolaan organisasi, bisnis, dan strategi dalam dunia kerja.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="program-card">
+<div class="program-icon">💰</div>
+<h5>Akuntansi</h5>
+<p>Mempelajari pencatatan, pengelolaan, dan pelaporan informasi keuangan.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="program-card">
+<div class="program-icon">⚖️</div>
+<h5>Ilmu Hukum</h5>
+<p>Mempelajari aturan hukum serta penerapannya dalam kehidupan bermasyarakat.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="program-card">
+<div class="program-icon">🎓</div>
+<h5>Administrasi Bisnis</h5>
+<p>Mempelajari kegiatan administrasi dan pengelolaan aktivitas bisnis.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FASILITAS -->
+<section class="facility-section" id="fasilitas">
+<div class="container">
+<div class="section-title reveal">
+<span>LINGKUNGAN KAMPUS</span>
+<h2>Fasilitas Kampus</h2>
+<p class="text-secondary small">Fasilitas yang mendukung kegiatan belajar dan aktivitas mahasiswa.</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-4 reveal">
+  <div class="facility-card">
+    <img
+      src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=85"
+      alt="Perpustakaan kampus">
+    <div class="facility-info">
+      <h5>Perpustakaan</h5>
+      <p>Tempat membaca, belajar, dan mencari berbagai sumber referensi akademik.</p>
+    </div>
+  </div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="facility-card">
+<img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85" alt="Laboratorium komputer">
+<div class="facility-info">
+<h5>Laboratorium Komputer</h5>
+<p>Ruang praktik untuk mendukung pembelajaran teknologi dan komputer.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="facility-card">
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85" alt="Ruang kelas">
+<div class="facility-info">
+<h5>Ruang Kelas</h5>
+<p>Ruang belajar yang mendukung kegiatan perkuliahan mahasiswa.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="facility-card">
+<img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=85" alt="Auditorium kampus">
+<div class="facility-info">
+<h5>Auditorium</h5>
+<p>Tempat pelaksanaan seminar, kegiatan akademik, dan acara kampus.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="facility-card">
+<img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="Ruang diskusi">
+<div class="facility-info">
+<h5>Ruang Diskusi</h5>
+<p>Area untuk berdiskusi, bekerja sama, dan mengembangkan ide.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 reveal">
+<div class="facility-card">
+<img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85" alt="Ruang administrasi">
+<div class="facility-info">
+<h5>Ruang Administrasi</h5>
+<p>Tempat pelayanan administrasi dan kebutuhan akademik mahasiswa.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="advantages">
+<div class="container">
+<div class="section-title reveal">
+<span>MENGAPA NAWASENA</span>
+<h2>Keunggulan Kami</h2>
+</div>
+
+<div class="row g-4">
+<div class="col-md-6 reveal">
+<div class="advantage-item">
+<div class="advantage-icon">📚</div>
+<div>
+<h6>Lingkungan Akademik</h6>
+<p>Suasana belajar yang mendukung pengembangan pengetahuan dan keterampilan.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 reveal">
+<div class="advantage-item">
+<div class="advantage-icon">💡</div>
+<div>
+<h6>Inovasi dan Kreativitas</h6>
+<p>Mendorong mahasiswa untuk berpikir kreatif dan mengembangkan gagasan baru.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 reveal">
+<div class="advantage-item">
+<div class="advantage-icon">🤝</div>
+<div>
+<h6>Kolaborasi</h6>
+<p>Membangun kerja sama melalui kegiatan akademik dan organisasi mahasiswa.</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 reveal">
+<div class="advantage-item">
+<div class="advantage-icon">🌐</div>
+<div>
+<h6>Wawasan Digital</h6>
+<p>Mendukung pemahaman terhadap perkembangan teknologi dan dunia digital.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BERITA -->
+<section class="news-section" id="berita">
+<div class="container">
+<div class="section-title reveal">
+<span>INFORMASI TERKINI</span>
+<h2>Berita dan Kegiatan Kampus</h2>
+<p class="text-secondary small">Informasi terbaru seputar kegiatan Nawasena University.</p>
+</div>
+
+<div class="news-controls">
+<button onclick="geserBerita(-1)" aria-label="Berita sebelumnya">‹</button>
+<button onclick="geserBerita(1)" aria-label="Berita berikutnya">›</button>
+</div>
+
+<div class="news-wrapper reveal">
+<div class="news-track" id="newsTrack">
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=85" alt="Kegiatan mahasiswa">
+<div class="news-info">
+<small>KEGIATAN KAMPUS</small>
+<h5>Kegiatan Akademik Mahasiswa</h5>
+<p>Berbagai kegiatan akademik untuk mendukung pengalaman belajar mahasiswa.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=85" alt="Seminar kampus">
+<div class="news-info">
+<small>SEMINAR</small>
+<h5>Seminar dan Pengembangan Wawasan</h5>
+<p>Kegiatan seminar menjadi sarana menambah pengetahuan dan wawasan.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=85" alt="Organisasi mahasiswa">
+<div class="news-info">
+<small>MAHASISWA</small>
+<h5>Aktivitas Organisasi Mahasiswa</h5>
+<p>Mahasiswa berpartisipasi dalam kegiatan organisasi dan pengembangan diri.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85" alt="Pembelajaran teknologi">
+<div class="news-info">
+<small>TEKNOLOGI</small>
+<h5>Pengembangan Teknologi Digital</h5>
+<p>Mengenal perkembangan teknologi dalam dunia pendidikan.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=85" alt="Kegiatan kampus">
+<div class="news-info">
+<small>INFORMASI</small>
+<h5>Informasi Kegiatan Kampus</h5>
+<p>Beragam informasi mengenai kegiatan dan aktivitas di lingkungan kampus.</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=85" alt="Suasana perkuliahan">
+<div class="news-info">
+<small>PENDIDIKAN</small>
+<h5>Suasana Pembelajaran</h5>
+<p>Proses pembelajaran yang mendukung perkembangan kemampuan mahasiswa.</p>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- PENDAFTARAN -->
+<section class="register" id="pendaftaran">
+<div class="container reveal">
+<h2>Mulai Perjalanan Pendidikanmu</h2>
+<p>Bergabunglah bersama Nawasena University dan wujudkan masa depan yang lebih baik.</p>
+<a href="mailto:info@nawasena.ac.id" class="btn-main">Informasi Pendaftaran</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row align-items-center">
+<div class="col-md-6">
+<h5 class="fw-bold">NAWASENA UNIVERSITY</h5>
+<p>Membangun masa depan melalui pendidikan.</p>
+</div>
+<div class="col-md-6 text-md-end mt-3 mt-md-0">
+<p>© 2026 Nawasena University. All Rights Reserved.</p>
+</div>
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ANIMASI ANGKA
+const counters = document.querySelectorAll('.counter');
+
+const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('done')) {
+            const el = entry.target;
+            const target = Number(el.dataset.target);
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 70));
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = current.toLocaleString('id-ID');
+            }, 20);
+
+            el.classList.add('done');
+        }
+    });
+}, { threshold: 0.5 });
+
+counters.forEach(counter => counterObserver.observe(counter));
+
+// ANIMASI SAAT SCROLL
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(item => {
+    revealObserver.observe(item);
+});
+
+// TOMBOL GESER BERITA
+function geserBerita(arah) {
+    const track = document.getElementById('newsTrack');
+    track.scrollBy({
+        left: arah * 310,
+        behavior: 'smooth'
+    });
+}
+
+// GESER BERITA DENGAN MOUSE
+const track = document.getElementById('newsTrack');
+let sedangGeser = false;
+let posisiAwal = 0;
+let scrollAwal = 0;
+
+track.addEventListener('mousedown', e => {
+    sedangGeser = true;
+    posisiAwal = e.pageX - track.offsetLeft;
+    scrollAwal = track.scrollLeft;
+    track.style.cursor = 'grabbing';
+});
+
+track.addEventListener('mouseleave', () => {
+    sedangGeser = false;
+    track.style.cursor = 'grab';
+});
+
+track.addEventListener('mouseup', () => {
+    sedangGeser = false;
+    track.style.cursor = 'grab';
+});
+
+track.addEventListener('mousemove', e => {
+    if (!sedangGeser) return;
+    e.preventDefault();
+    const posisi = e.pageX - track.offsetLeft;
+    track.scrollLeft = scrollAwal - (posisi - posisiAwal);
+});
+</script>
+
+</body>
+</html>
